@@ -231,7 +231,7 @@
   will-change: transform;
 }
 .portrait-orbit { border-style: dashed; animation: orbit 24s linear infinite; }
-.intro-card { animation: float-card 5s ease-in-out infinite; }
+.intro-card { animation: float-card-shadow 5s ease-in-out infinite; }
 .voice-pill { animation: float-card 6s ease-in-out 800ms infinite; }
 .animate-spin-slow { animation: orbit 18s linear infinite; }
 .animate-bounce-subtle { animation: bounce-subtle 1.8s ease-in-out infinite; }
@@ -276,6 +276,7 @@
 @keyframes hero-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes portrait-in { from { opacity: 0; transform: translateX(-42%) translateY(40px); } to { opacity: 1; transform: translateX(-50%) translateY(var(--portrait-shift, 0)); } }
 @keyframes float-card { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes float-card-shadow { 0%,100% { box-shadow: 0 24px 60px color-mix(in oklab, var(--hero-ink) 18%, transparent); } 50% { box-shadow: 0 34px 72px color-mix(in oklab, var(--hero-ink) 26%, transparent); } }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes bounce-subtle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
