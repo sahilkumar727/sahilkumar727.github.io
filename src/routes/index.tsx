@@ -1,24 +1,330 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Braces,
+  Code2,
+  Database,
+  Github,
+  Linkedin,
+  Menu,
+  Pause,
+  Play,
+  Sparkles,
+  X,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Button } from "@/components/ui/button";
+import portrait from "@/assets/sahil-hero-transparent.png";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Sahil Kumar | Data Scientist & Software Engineer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Sahil Kumar, a Data Scientist and Software Engineer building intelligent data products and modern applications.",
+      },
+      { property: "og:title", content: "Sahil Kumar | Data Scientist & Software Engineer" },
+      {
+        property: "og:description",
+        content: "Explore Sahil Kumar's work in data science, machine learning, and software engineering.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Portfolio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Contact"];
+
+const expertise = [
+  { number: "01", title: "Data Science", icon: Database, copy: "Turning complex data into clear, useful decisions." },
+  { number: "02", title: "Machine Learning", icon: Sparkles, copy: "Building predictive systems that learn from real patterns." },
+  { number: "03", title: "Software Engineering", icon: Code2, copy: "Engineering dependable software with thoughtful structure." },
+  { number: "04", title: "Full-Stack Development", icon: Braces, copy: "Creating polished digital products from interface to API." },
+];
+
+const stack = [
+  { group: "Data Science", items: ["Python", "Pandas", "NumPy", "Matplotlib", "Scikit-learn"] },
+  { group: "Programming", items: ["Java", "Python", "C++", "JavaScript"] },
+  { group: "Web", items: ["HTML", "CSS", "JavaScript", "React.js"] },
+  { group: "Backend", items: ["Java", "Spring Boot", "REST APIs"] },
+  { group: "Tools", items: ["Git", "GitHub", "VS Code", "Jupyter Notebook"] },
+];
+
+const projects = [
+  {
+    number: "01",
+    title: "Amazon Product Price Prediction",
+    description: "A machine-learning workflow for understanding product signals and estimating prices from structured marketplace data.",
+    tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning"],
+    motif: "price",
+  },
+  {
+    number: "02",
+    title: "MovieLens Data Analysis / Recommendation",
+    description: "An analytical recommendation study that explores viewing behavior, ratings, and patterns across the MovieLens dataset.",
+    tags: ["Python", "Pandas", "Data Analysis"],
+    motif: "movie",
+  },
+  {
+    number: "03",
+    title: "SecurePay — Fraud Detection System",
+    description: "A focused fraud-detection experience for reviewing payment risk signals through a clear, responsive interface.",
+    tags: ["React", "JavaScript", "Fraud Detection"],
+    motif: "fraud",
+  },
+  {
+    number: "04",
+    title: "Student Management System",
+    description: "A full-stack system for organizing student records with a structured backend and efficient administrative workflows.",
+    tags: ["Java", "Spring Boot", "React", "Database"],
+    motif: "student",
+  },
+];
+
+function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [audioReady, setAudioReady] = useState(false);
+  const portraitRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+      if (portraitRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        portraitRef.current.style.setProperty("--portrait-shift", `${Math.min(window.scrollY * 0.08, 34)}px`);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (label: string) => {
+    setMenuOpen(false);
+    document.getElementById(label.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <main className="overflow-hidden bg-background text-foreground">
+      <section id="home" className="hero relative isolate min-h-[760px] overflow-hidden bg-primary text-primary-foreground lg:min-h-screen">
+        <div className="hero-grid absolute inset-0 opacity-30" aria-hidden="true" />
+        <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : ""}`}>
+          <div className="mx-auto grid h-20 max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:px-12">
+            <button className="font-display text-2xl font-black tracking-normal" onClick={() => goTo("Home")} aria-label="Go to home">Sahil<span className="text-hero-ink">.</span></button>
+            <nav className="hidden items-center justify-center gap-7 lg:flex" aria-label="Primary navigation">
+              {navItems.map((item) => (
+                <button key={item} onClick={() => goTo(item)} className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">{item}</button>
+              ))}
+            </nav>
+            <Button asChild className="hidden h-11 rounded-full border border-primary-foreground/35 bg-primary-foreground px-5 text-primary hover:bg-primary-foreground/90 lg:inline-flex">
+              <a href="#contact">Let's Talk <ArrowUpRight /></a>
+            </Button>
+            <Button size="icon" variant="ghost" onClick={() => setMenuOpen((value) => !value)} className="rounded-full text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground lg:hidden" aria-label="Toggle navigation">
+              {menuOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
+          {menuOpen && (
+            <nav className="mx-4 grid gap-1 rounded-md border border-primary-foreground/20 bg-primary px-4 py-4 shadow-2xl lg:hidden">
+              {navItems.map((item) => (
+                <button key={item} onClick={() => goTo(item)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">{item}</button>
+              ))}
+            </nav>
+          )}
+        </header>
+
+        <div className="relative mx-auto grid min-h-[760px] max-w-[1480px] items-center px-5 pb-24 pt-28 sm:px-8 lg:min-h-screen lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:pb-12 lg:pt-24">
+          <div className="relative z-20 max-w-4xl pt-5 lg:pt-0">
+            <p className="hero-reveal mb-5 text-xs font-bold uppercase tracking-[0.22em] text-primary-foreground/75 sm:text-sm">Data Science × Software Engineering</p>
+            <h1 className="font-display hero-reveal text-[clamp(3.2rem,6.5vw,7.6rem)] font-black leading-[0.88] tracking-normal">
+              Hi, I’m<br />Sahil Kumar.<br /><span className="font-serif font-normal italic">I build with</span><br />data &amp; code.
+            </h1>
+            <p className="hero-reveal mt-7 max-w-xl text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
+              I build data-driven solutions, machine learning models and modern software applications.
+            </p>
+            <div className="hero-reveal mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-13 rounded-full bg-primary-foreground px-6 text-primary shadow-none hover:-translate-y-1 hover:bg-primary-foreground/90">
+                <a href="#projects">View My Work <ArrowRight /></a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/45 bg-transparent px-6 text-primary-foreground shadow-none hover:-translate-y-1 hover:bg-primary-foreground hover:text-primary">
+                <a href="#contact">Contact Me <ArrowUpRight /></a>
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-16 min-h-[650px] lg:mt-0 lg:h-[calc(100vh-5rem)] lg:min-h-[700px]">
+            <div className="portrait-orbit absolute left-1/2 top-[45%] h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-foreground/25 sm:h-[580px] sm:w-[580px] lg:h-[min(42vw,650px)] lg:w-[min(42vw,650px)]" aria-hidden="true" />
+            <div className="portrait-halo absolute left-1/2 top-[43%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground/10 sm:h-[470px] sm:w-[470px]" aria-hidden="true" />
+            <img ref={portraitRef} src={portrait} alt="Sahil Kumar in a navy suit" className="portrait-image absolute bottom-[-2px] left-1/2 z-10 h-[610px] max-w-none -translate-x-1/2 object-contain sm:h-[720px] lg:left-[54%] lg:h-[min(80vh,900px)]" />
+
+            <button onClick={() => setAudioReady((value) => !value)} className="voice-pill absolute left-0 top-8 z-30 flex items-center gap-3 rounded-full border border-primary-foreground/30 bg-primary/70 p-2 pr-5 text-left backdrop-blur-md sm:left-8 lg:left-[-3%] lg:top-[22%]" aria-label="Toggle voice introduction preview">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-foreground text-primary">{audioReady ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}</span>
+              <span><span className="block text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">Voice note</span><span className="text-sm font-semibold">{audioReady ? "Audio coming soon" : "Listen to my intro"}</span></span>
+            </button>
+
+            <aside className="intro-card absolute bottom-5 left-1/2 z-30 w-[min(92vw,390px)] -translate-x-1/2 rounded-md bg-card p-5 text-card-foreground shadow-2xl sm:bottom-8 sm:left-auto sm:right-0 sm:translate-x-0 lg:bottom-[9%] lg:right-[-1%]">
+              <span className="speech-pointer absolute -top-3 right-14 h-7 w-7 rotate-45 bg-card" aria-hidden="true" />
+              <p className="font-display text-2xl font-black">Hi, I’m Sahil Kumar</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">I’m a B.Tech Computer Science Engineering student passionate about Data Science, Machine Learning and Software Engineering.</p>
+              <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-border pt-4">
+                <div><dt className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Education</dt><dd className="mt-1 text-xs font-semibold">B.Tech CSE</dd></div>
+                <div><dt className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Focus</dt><dd className="mt-1 text-xs font-semibold">Data • ML • SE</dd></div>
+                <div><dt className="text-[9px] font-bold uppercase tracking-[0.15em] text-primary">Goal</dt><dd className="mt-1 text-xs font-semibold">Build real solutions</dd></div>
+              </dl>
+            </aside>
+
+            <div className="rotating-badge absolute bottom-[22%] right-[-28px] z-20 hidden h-32 w-32 place-items-center rounded-full border border-primary-foreground/45 sm:grid lg:bottom-[4%] lg:left-0 lg:right-auto">
+              <svg className="absolute inset-0 h-full w-full animate-spin-slow" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="badgePath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" /></defs>
+                <text className="fill-current text-[8px] font-bold uppercase tracking-[0.22em]"><textPath href="#badgePath">Data Science • Software Engineering • </textPath></text>
+              </svg>
+              <Code2 className="h-7 w-7" />
+            </div>
+          </div>
+
+          <a href="#about" className="absolute bottom-7 left-5 z-30 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] sm:left-8 lg:flex lg:left-12">Scroll down <ArrowDown className="animate-bounce-subtle h-4 w-4" /></a>
+        </div>
+      </section>
+
+      <section id="about" className="section-pad bg-background">
+        <div className="mx-auto max-w-[1360px]">
+          <p data-reveal className="reveal section-label">About me</p>
+          <div className="mt-8 grid gap-14 lg:grid-cols-[1.1fr_.9fr] lg:gap-24">
+            <h2 data-reveal className="reveal font-display text-[clamp(3.4rem,7vw,8rem)] font-black leading-[0.9] tracking-normal">Turning data,<br />ideas &amp; code<br />into <span className="reality-mark font-serif font-normal italic">reality.</span></h2>
+            <div data-reveal className="reveal lg:pt-16">
+              <p className="text-xl leading-relaxed sm:text-2xl">I’m Sahil Kumar, a B.Tech Computer Science Engineering student passionate about data, technology and software development.</p>
+              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">I enjoy solving real-world problems through data-driven insights, machine learning and clean software.</p>
+              <dl className="mt-12 grid gap-6 border-t border-foreground/15 pt-7 sm:grid-cols-3">
+                <Info label="Education" value="B.Tech CSE" />
+                <Info label="Focus" value="Data Science, ML & Software Engineering" />
+                <Info label="Goal" value="Build meaningful intelligent solutions" />
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="expertise" className="section-pad bg-soft">
+        <div className="mx-auto max-w-[1360px]">
+          <div data-reveal className="reveal flex items-end justify-between gap-6">
+            <div><p className="section-label">Expertise</p><h2 className="mt-5 font-display text-6xl font-black tracking-normal sm:text-8xl">What I Do</h2></div>
+            <p className="hidden max-w-xs text-right text-sm text-muted-foreground md:block">Four disciplines. One goal: useful, intelligent digital products.</p>
+          </div>
+          <div className="expertise-grid mt-16 grid gap-5 md:grid-cols-2">
+            {expertise.map(({ number, title, icon: Icon, copy }, index) => (
+              <article key={title} data-reveal className={`reveal expertise-card group relative min-h-72 overflow-hidden rounded-md border-2 border-primary bg-background p-7 sm:p-9 card-tilt-${index + 1}`}>
+                <div className="flex items-start justify-between"><span className="font-mono text-sm text-primary">/{number}</span><Icon className="h-8 w-8 text-primary transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" /></div>
+                <h3 className="mt-16 max-w-lg font-display text-4xl font-black uppercase leading-none tracking-normal sm:text-5xl">{title}</h3>
+                <p className="mt-5 max-w-md text-sm text-muted-foreground">{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" className="section-pad bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-[1360px]">
+          <p data-reveal className="reveal section-label text-primary-bright">Technical stack</p>
+          <h2 data-reveal className="reveal mt-5 max-w-4xl font-display text-[clamp(3.2rem,6vw,7rem)] font-black leading-[0.95] tracking-normal">Technologies<br />I Work With</h2>
+          <div className="mt-16 border-t border-ink-foreground/20">
+            {stack.map((category, index) => (
+              <div key={category.group} data-reveal className="reveal grid gap-5 border-b border-ink-foreground/20 py-7 md:grid-cols-[80px_240px_1fr] md:items-center">
+                <span className="font-mono text-xs text-primary-bright">0{index + 1}</span>
+                <h3 className="font-display text-xl font-bold uppercase">{category.group}</h3>
+                <div className="flex flex-wrap gap-x-7 gap-y-2 text-ink-foreground/65">{category.items.map((item) => <span key={item}>{item}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="section-pad bg-background">
+        <div className="mx-auto max-w-[1360px]">
+          <p data-reveal className="reveal section-label">Case studies</p>
+          <h2 data-reveal className="reveal mt-5 font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Selected Projects</h2>
+          <div className="mt-16 grid gap-20">
+            {projects.map((project, index) => (
+              <article key={project.title} data-reveal className="reveal project-row group grid gap-8 border-t border-foreground/20 pt-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+                <ProjectVisual motif={project.motif} number={project.number} />
+                <div className="flex flex-col justify-center lg:py-10">
+                  <span className="font-mono text-sm text-primary">PROJECT / {project.number}</span>
+                  <h3 className="mt-4 font-display text-4xl font-black leading-[1.02] tracking-normal sm:text-6xl">{project.title}</h3>
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{project.description}</p>
+                  <div className="mt-7 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-foreground/20 px-3 py-1.5 text-xs font-medium">{tag}</span>)}</div>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Button variant="outline" className="rounded-full" title="Project link can be connected later"><Github /> GitHub</Button>
+                    <Button className="rounded-full" title="Live demo can be connected later">Live Demo <ArrowUpRight /></Button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" className="section-pad bg-soft">
+        <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+          <div data-reveal className="reveal"><p className="section-label">Experience / Journey</p><h2 className="mt-5 font-display text-6xl font-black leading-none tracking-normal sm:text-8xl">Always<br />learning.</h2></div>
+          <div className="relative border-l border-primary/35 pl-8 sm:pl-12">
+            <div data-reveal className="reveal relative pb-14"><span className="timeline-dot" /><p className="font-mono text-xs uppercase text-primary">Present focus</p><h3 className="mt-3 text-3xl font-bold">B.Tech Computer Science Engineering</h3><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Developing a strong foundation across computer science, software development, data science, and machine learning.</p></div>
+            <div data-reveal className="reveal relative"><span className="timeline-dot" /><p className="font-mono text-xs uppercase text-primary">Building next</p><h3 className="mt-3 text-3xl font-bold">Intelligent real-world solutions</h3><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Applying data, models, and modern engineering practices to meaningful problems while continuously sharpening technical craft.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="relative overflow-hidden bg-primary px-5 py-24 text-primary-foreground sm:px-8 sm:py-32 lg:px-12 lg:py-40">
+        <div className="hero-grid absolute inset-0 opacity-20" aria-hidden="true" />
+        <div data-reveal className="reveal relative mx-auto max-w-[1360px]">
+          <p className="section-label text-primary-foreground/65">Start a conversation</p>
+          <h2 className="mt-8 max-w-6xl font-display text-[clamp(4rem,9vw,10rem)] font-black leading-[0.86] tracking-normal">Let’s build<br /><span className="font-serif font-normal italic">something</span> meaningful.</h2>
+          <p className="mt-10 max-w-xl text-lg text-primary-foreground/75">Have an idea, project or opportunity? I’d love to hear about it.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-13 rounded-full bg-primary-foreground px-7 text-primary hover:bg-primary-foreground/90"><a href="mailto:sahil@example.com">Let's Talk <ArrowUpRight /></a></Button>
+            <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer"><Linkedin /> LinkedIn</a></Button>
+            <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://github.com" target="_blank" rel="noreferrer"><Github /> GitHub</a></Button>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-ink px-5 py-10 text-ink-foreground sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-[1360px] gap-8 border-t border-ink-foreground/20 pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div><p className="font-display text-4xl font-black">Sahil<span className="text-primary-bright">.</span></p><p className="mt-2 text-sm text-ink-foreground/55">Data Scientist × Software Engineer</p></div>
+          <div className="flex flex-wrap gap-5 text-sm"><a className="story-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a><a className="story-link" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a className="story-link" href="mailto:sahil@example.com">Email</a></div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+function Info({ label, value }: { label: string; value: string }) {
+  return <div><dt className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{label}</dt><dd className="mt-2 text-sm font-semibold leading-snug">{value}</dd></div>;
+}
+
+function ProjectVisual({ motif, number }: { motif: string; number: string }) {
+  return (
+    <div className={`project-visual project-${motif} relative aspect-[4/3] overflow-hidden rounded-md border border-foreground/10`}>
+      <div className="absolute inset-5 rounded-sm border border-current/20 sm:inset-8" />
+      <span className="absolute left-8 top-7 font-mono text-xs uppercase tracking-[0.18em] sm:left-12 sm:top-11">Sahil / Lab</span>
+      {motif === "price" && <><div className="chart-line" /><span className="absolute bottom-12 left-12 font-display text-7xl font-black">₹</span></>}
+      {motif === "movie" && <><div className="film-strip" /><Play className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2" /></>}
+      {motif === "fraud" && <><div className="radar" /><span className="absolute bottom-10 left-10 rounded-full border border-current/30 px-4 py-2 font-mono text-xs">RISK / 07</span></>}
+      {motif === "student" && <><div className="student-grid">{Array.from({ length: 9 }).map((_, i) => <span key={i} />)}</div><Database className="absolute bottom-10 right-10 h-12 w-12" /></>}
+      <span className="absolute bottom-7 right-8 font-display text-8xl font-black opacity-15 sm:bottom-8 sm:right-12 sm:text-9xl">{number}</span>
     </div>
   );
 }
