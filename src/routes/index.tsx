@@ -19,6 +19,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import portrait from "@/assets/sahil-hero-transparent.png";
+import tataCertificate from "@/assets/TataCertificate.jpeg.asset.json";
+import deloitteCertificate from "@/assets/DeloiteCertificate.jpeg.asset.json";
+import aiCertificate from "@/assets/AICertificate.jpeg.asset.json";
+import genCertificate from "@/assets/GenCertificate.jpeg.asset.json";
+import powerBICertificate from "@/assets/PowerBICertificate.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,37 +51,56 @@ const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experienc
 const certificates = [
   {
     number: "01",
-    title: "Machine Learning Specialization",
-    issuer: "Coursera / Stanford Online",
-    year: "2025",
-    description: "Foundations of supervised and unsupervised learning, neural networks, and production-ready ML workflows.",
-    skills: ["Python", "Scikit-learn", "TensorFlow"],
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "Tata (via Forage)",
+    year: "June 2026",
+    description: "Exploratory data analysis and risk profiling, predicting delinquency with AI, data storytelling for a collections strategy, and implementing an AI-driven collections strategy.",
+    skills: ["Generative AI", "Risk Profiling", "Data Storytelling"],
+    image: tataCertificate.url,
+    code: "6a3bc704281f57aab1cf59be",
   },
   {
     number: "02",
-    title: "Data Science Professional Certificate",
-    issuer: "IBM / edX",
-    year: "2025",
-    description: "End-to-end data science process: visualization, analysis, modeling, and deployment with real datasets.",
-    skills: ["Pandas", "SQL", "Visualization"],
+    title: "Data Analytics Job Simulation",
+    issuer: "Deloitte (via Forage)",
+    year: "July 2026",
+    description: "Practical tasks in data analysis and forensic technology, working through real client-style analytics scenarios.",
+    skills: ["Data Analysis", "Forensic Technology"],
+    image: deloitteCertificate.url,
+    code: "6a3bc704281f57aab1cf59be",
   },
   {
     number: "03",
-    title: "Python for Data Science",
-    issuer: "DataCamp",
-    year: "2024",
-    description: "Data manipulation, statistical thinking, and reproducible analysis using Python’s data ecosystem.",
-    skills: ["Python", "NumPy", "Matplotlib"],
+    title: "Artificial Intelligence Beginners Guide",
+    issuer: "Simplilearn SkillUp",
+    year: "14 October 2025",
+    description: "Core artificial intelligence concepts, terminology, and the practical landscape of modern AI systems.",
+    skills: ["Artificial Intelligence", "ML Foundations"],
+    image: aiCertificate.url,
+    code: "9169063",
   },
   {
     number: "04",
-    title: "Full-Stack Web Development",
-    issuer: "freeCodeCamp",
-    year: "2024",
-    description: "Modern frontend and backend fundamentals, REST APIs, databases, and responsive interface design.",
-    skills: ["React", "JavaScript", "Node.js"],
+    title: "Introduction to Generative AI",
+    issuer: "Google Cloud · Simplilearn SkillUp",
+    year: "12 October 2025",
+    description: "Fundamentals of generative AI, how large models are built and applied, and where they fit into real products.",
+    skills: ["Generative AI", "Google Cloud"],
+    image: genCertificate.url,
+    code: "9150583",
+  },
+  {
+    number: "05",
+    title: "Power BI for Beginners",
+    issuer: "Microsoft · Simplilearn SkillUp",
+    year: "11 October 2025",
+    description: "Building interactive dashboards and reports, modelling data, and turning raw tables into clear business insight.",
+    skills: ["Power BI", "Dashboards", "Reporting"],
+    image: powerBICertificate.url,
+    code: "9145087",
   },
 ];
+
 
 const expertise = [
   { number: "01", title: "Data Science", icon: Database, copy: "Turning complex data into clear, useful decisions." },
