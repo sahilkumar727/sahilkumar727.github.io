@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
   Braces,
   Code2,
   Database,
@@ -40,7 +41,42 @@ export const Route = createFileRoute("/")({
   component: Portfolio,
 });
 
-const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Contact"];
+const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Certificates", "Contact"];
+
+const certificates = [
+  {
+    number: "01",
+    title: "Machine Learning Specialization",
+    issuer: "Coursera / Stanford Online",
+    year: "2025",
+    description: "Foundations of supervised and unsupervised learning, neural networks, and production-ready ML workflows.",
+    skills: ["Python", "Scikit-learn", "TensorFlow"],
+  },
+  {
+    number: "02",
+    title: "Data Science Professional Certificate",
+    issuer: "IBM / edX",
+    year: "2025",
+    description: "End-to-end data science process: visualization, analysis, modeling, and deployment with real datasets.",
+    skills: ["Pandas", "SQL", "Visualization"],
+  },
+  {
+    number: "03",
+    title: "Python for Data Science",
+    issuer: "DataCamp",
+    year: "2024",
+    description: "Data manipulation, statistical thinking, and reproducible analysis using Python’s data ecosystem.",
+    skills: ["Python", "NumPy", "Matplotlib"],
+  },
+  {
+    number: "04",
+    title: "Full-Stack Web Development",
+    issuer: "freeCodeCamp",
+    year: "2024",
+    description: "Modern frontend and backend fundamentals, REST APIs, databases, and responsive interface design.",
+    skills: ["React", "JavaScript", "Node.js"],
+  },
+];
 
 const expertise = [
   { number: "01", title: "Data Science", icon: Database, copy: "Turning complex data into clear, useful decisions." },
@@ -283,6 +319,42 @@ function Portfolio() {
           <div className="relative border-l border-primary/35 pl-8 sm:pl-12">
             <div data-reveal className="reveal relative pb-14"><span className="timeline-dot" /><p className="font-mono text-xs uppercase text-primary">Present focus</p><h3 className="mt-3 text-3xl font-bold">B.Tech Computer Science Engineering</h3><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Developing a strong foundation across computer science, software development, data science, and machine learning.</p></div>
             <div data-reveal className="reveal relative"><span className="timeline-dot" /><p className="font-mono text-xs uppercase text-primary">Building next</p><h3 className="mt-3 text-3xl font-bold">Intelligent real-world solutions</h3><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Applying data, models, and modern engineering practices to meaningful problems while continuously sharpening technical craft.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certificates" className="section-pad bg-background">
+        <div className="mx-auto max-w-[1360px]">
+          <div data-reveal className="reveal flex items-end justify-between gap-6">
+            <div>
+              <p className="section-label">Credentials</p>
+              <h2 className="mt-5 font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Certificates</h2>
+            </div>
+            <p className="hidden max-w-xs text-right text-sm text-muted-foreground md:block">Verified learning that backs the skills behind every project.</p>
+          </div>
+          <div className="certificate-grid mt-16 grid gap-5 md:grid-cols-2">
+            {certificates.map(({ number, title, issuer, year, description, skills }) => (
+              <article key={title} data-reveal className="reveal certificate-card group relative overflow-hidden rounded-md border border-foreground/15 bg-soft p-7 sm:p-9">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-sm text-primary">/{number}</span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-background text-primary">
+                    <Award className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+                  </span>
+                </div>
+                <h3 className="mt-8 max-w-md font-display text-2xl font-black leading-tight tracking-normal sm:text-3xl">{title}</h3>
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                  <span className="font-semibold text-foreground">{issuer}</span>
+                  <span className="hidden h-1 w-1 rounded-full bg-muted-foreground sm:inline" />
+                  <span className="font-mono text-xs">{year}</span>
+                </div>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground">{description}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <span key={skill} className="rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-medium">{skill}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

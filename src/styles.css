@@ -256,6 +256,9 @@
 .card-tilt-4 { transform: translateY(1.5rem) rotate(-1.5deg); }
 .expertise-card:hover { transform: rotate(0) translateY(-8px); box-shadow: 0 24px 60px color-mix(in oklab, var(--foreground) 12%, transparent); }
 .expertise-card:hover h3 { color: var(--primary); }
+.certificate-card { transition: transform 500ms cubic-bezier(.2,.8,.2,1), box-shadow 400ms ease, border-color 300ms ease; }
+.certificate-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px color-mix(in oklab, var(--foreground) 10%, transparent); border-color: color-mix(in oklab, var(--primary) 35%, var(--foreground) 15%); }
+.certificate-card:hover h3 { color: var(--primary); }
 .project-visual { transition: transform 550ms cubic-bezier(.2,.8,.2,1); }
 .project-row:hover .project-visual { transform: scale(.985); }
 .project-price { color: oklch(0.21 0.04 145); background: oklch(0.86 0.16 145); }
