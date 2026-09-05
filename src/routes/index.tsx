@@ -294,9 +294,9 @@ function Portfolio() {
           <h2 className="mt-8 max-w-6xl font-display text-[clamp(4rem,9vw,10rem)] font-black leading-[0.86] tracking-normal">Let’s build<br /><span className="font-serif font-normal italic">something</span> meaningful.</h2>
           <p className="mt-10 max-w-xl text-lg text-primary-foreground/75">Have an idea, project or opportunity? I’d love to hear about it.</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="h-13 rounded-full bg-primary-foreground px-7 text-primary hover:bg-primary-foreground/90"><a href="mailto:sahil@example.com">Let's Talk <ArrowUpRight /></a></Button>
-            <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://www.linkedin.com" target="_blank" rel="noreferrer"><Linkedin /> LinkedIn</a></Button>
-            <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://github.com" target="_blank" rel="noreferrer"><Github /> GitHub</a></Button>
+            <Button size="lg" className="h-13 rounded-full bg-primary-foreground px-7 text-primary hover:bg-primary-foreground/90" title="Contact details can be connected when provided">Let's Talk <ArrowUpRight /></Button>
+            <Button size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary" title="LinkedIn profile can be connected when provided"><Linkedin /> LinkedIn</Button>
+            <Button size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary" title="GitHub profile can be connected when provided"><Github /> GitHub</Button>
           </div>
         </div>
       </section>
@@ -304,7 +304,7 @@ function Portfolio() {
       <footer className="bg-ink px-5 py-10 text-ink-foreground sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-[1360px] gap-8 border-t border-ink-foreground/20 pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
           <div><p className="font-display text-4xl font-black">Sahil<span className="text-primary-bright">.</span></p><p className="mt-2 text-sm text-ink-foreground/55">Data Scientist × Software Engineer</p></div>
-          <div className="flex flex-wrap gap-5 text-sm"><a className="story-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a><a className="story-link" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a className="story-link" href="mailto:sahil@example.com">Email</a></div>
+          <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70"><span>GitHub</span><span>LinkedIn</span><span>Email</span></div>
         </div>
       </footer>
     </main>
