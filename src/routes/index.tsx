@@ -323,6 +323,42 @@ function Portfolio() {
         </div>
       </section>
 
+      <section id="certificates" className="section-pad bg-background">
+        <div className="mx-auto max-w-[1360px]">
+          <div data-reveal className="reveal flex items-end justify-between gap-6">
+            <div>
+              <p className="section-label">Credentials</p>
+              <h2 className="mt-5 font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Certificates</h2>
+            </div>
+            <p className="hidden max-w-xs text-right text-sm text-muted-foreground md:block">Verified learning that backs the skills behind every project.</p>
+          </div>
+          <div className="certificate-grid mt-16 grid gap-5 md:grid-cols-2">
+            {certificates.map(({ number, title, issuer, year, description, skills }) => (
+              <article key={title} data-reveal className="reveal certificate-card group relative overflow-hidden rounded-md border border-foreground/15 bg-soft p-7 sm:p-9">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-sm text-primary">/{number}</span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-background text-primary">
+                    <Award className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+                  </span>
+                </div>
+                <h3 className="mt-8 max-w-md font-display text-2xl font-black leading-tight tracking-normal sm:text-3xl">{title}</h3>
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+                  <span className="font-semibold text-foreground">{issuer}</span>
+                  <span className="hidden h-1 w-1 rounded-full bg-muted-foreground sm:inline" />
+                  <span className="font-mono text-xs">{year}</span>
+                </div>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground">{description}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <span key={skill} className="rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-medium">{skill}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="relative overflow-hidden bg-primary px-5 py-24 text-primary-foreground sm:px-8 sm:py-32 lg:px-12 lg:py-40">
         <div className="hero-grid absolute inset-0 opacity-20" aria-hidden="true" />
         <div data-reveal className="reveal relative mx-auto max-w-[1360px]">
