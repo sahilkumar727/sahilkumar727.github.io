@@ -41,7 +41,42 @@ export const Route = createFileRoute("/")({
   component: Portfolio,
 });
 
-const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Contact"];
+const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Certificates", "Contact"];
+
+const certificates = [
+  {
+    number: "01",
+    title: "Machine Learning Specialization",
+    issuer: "Coursera / Stanford Online",
+    year: "2025",
+    description: "Foundations of supervised and unsupervised learning, neural networks, and production-ready ML workflows.",
+    skills: ["Python", "Scikit-learn", "TensorFlow"],
+  },
+  {
+    number: "02",
+    title: "Data Science Professional Certificate",
+    issuer: "IBM / edX",
+    year: "2025",
+    description: "End-to-end data science process: visualization, analysis, modeling, and deployment with real datasets.",
+    skills: ["Pandas", "SQL", "Visualization"],
+  },
+  {
+    number: "03",
+    title: "Python for Data Science",
+    issuer: "DataCamp",
+    year: "2024",
+    description: "Data manipulation, statistical thinking, and reproducible analysis using Python’s data ecosystem.",
+    skills: ["Python", "NumPy", "Matplotlib"],
+  },
+  {
+    number: "04",
+    title: "Full-Stack Web Development",
+    issuer: "freeCodeCamp",
+    year: "2024",
+    description: "Modern frontend and backend fundamentals, REST APIs, databases, and responsive interface design.",
+    skills: ["React", "JavaScript", "Node.js"],
+  },
+];
 
 const expertise = [
   { number: "01", title: "Data Science", icon: Database, copy: "Turning complex data into clear, useful decisions." },
