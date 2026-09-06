@@ -12,8 +12,11 @@ import {
   Menu,
   Pause,
   Play,
+  RotateCcw,
   Sparkles,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
