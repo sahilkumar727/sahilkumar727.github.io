@@ -155,6 +155,7 @@ function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [audioReady, setAudioReady] = useState(false);
+  const [activeCertificate, setActiveCertificate] = useState<typeof certificates[number] | null>(null);
   const portraitRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
