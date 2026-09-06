@@ -12,8 +12,11 @@ import {
   Menu,
   Pause,
   Play,
+  RotateCcw,
   Sparkles,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -152,6 +155,7 @@ function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [audioReady, setAudioReady] = useState(false);
+  const [activeCertificate, setActiveCertificate] = useState<typeof certificates[number] | null>(null);
   const portraitRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -357,36 +361,45 @@ function Portfolio() {
             <p className="hidden max-w-xs text-right text-sm text-muted-foreground md:block">Verified learning that backs the skills behind every project.</p>
           </div>
           <div className="certificate-grid mt-16 grid gap-5 md:grid-cols-2">
-            {certificates.map(({ number, title, issuer, year, description, skills, image, code }) => (
-              <article key={title} data-reveal className="reveal certificate-card group relative overflow-hidden rounded-md border border-foreground/15 bg-soft">
+            {certificates.map((certificate) => (
+              <article
+                key={certificate.title}
+                data-reveal
+                className="reveal certificate-card group relative overflow-hidden rounded-md border border-foreground/15 bg-soft cursor-pointer"
+                onClick={() => setActiveCertificate(certificate)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${certificate.title} certificate`}
+                onKeyDown={(e) => e.key === "Enter" && setActiveCertificate(certificate)}
+              >
                 <div className="overflow-hidden border-b border-foreground/10 bg-background">
                   <img
-                    src={image}
-                    alt={`${title} certificate issued by ${issuer}`}
+                    src={certificate.image}
+                    alt={`${certificate.title} certificate issued by ${certificate.issuer}`}
                     loading="lazy"
                     className="h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="p-7 sm:p-9">
                   <div className="flex items-start justify-between gap-4">
-                    <span className="font-mono text-sm text-primary">/{number}</span>
+                    <span className="font-mono text-sm text-primary">/{certificate.number}</span>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-background text-primary">
                       <Award className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
                     </span>
                   </div>
-                  <h3 className="mt-6 max-w-md font-display text-2xl font-black leading-tight tracking-normal sm:text-3xl">{title}</h3>
+                  <h3 className="mt-6 max-w-md font-display text-2xl font-black leading-tight tracking-normal sm:text-3xl">{certificate.title}</h3>
                   <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                    <span className="font-semibold text-foreground">{issuer}</span>
+                    <span className="font-semibold text-foreground">{certificate.issuer}</span>
                     <span className="hidden h-1 w-1 rounded-full bg-muted-foreground sm:inline" />
-                    <span className="font-mono text-xs">{year}</span>
+                    <span className="font-mono text-xs">{certificate.year}</span>
                   </div>
-                  <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground">{certificate.description}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {skills.map((skill) => (
+                    {certificate.skills.map((skill) => (
                       <span key={skill} className="rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-medium">{skill}</span>
                     ))}
                   </div>
-                  <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {code}</p>
+                  <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {certificate.code}</p>
                 </div>
               </article>
             ))}
@@ -414,6 +427,13 @@ function Portfolio() {
           <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70"><span>GitHub</span><span>LinkedIn</span><span>Email</span></div>
         </div>
       </footer>
+
+      {activeCertificate && (
+        <CertificateModal
+          certificate={activeCertificate}
+          onClose={() => setActiveCertificate(null)}
+        />
+      )}
     </main>
   );
 }
@@ -432,6 +452,169 @@ function ProjectVisual({ motif, number }: { motif: string; number: string }) {
       {motif === "fraud" && <><div className="radar" /><span className="absolute bottom-10 left-10 rounded-full border border-current/30 px-4 py-2 font-mono text-xs">RISK / 07</span></>}
       {motif === "student" && <><div className="student-grid">{Array.from({ length: 9 }).map((_, i) => <span key={i} />)}</div><Database className="absolute bottom-10 right-10 h-12 w-12" /></>}
       <span className="absolute bottom-7 right-8 font-display text-8xl font-black opacity-15 sm:bottom-8 sm:right-12 sm:text-9xl">{number}</span>
+    </div>
+  );
+}
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+
+function CertificateModal({
+  certificate,
+  onClose,
+}: {
+  certificate: typeof certificates[number];
+  onClose: () => void;
+}) {
+  const [scale, setScale] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const dragStart = useRef({ x: 0, y: 0, offsetX: 0, offsetY: 0 });
+  const transformRef = useRef({ scale: 1, offsetX: 0, offsetY: 0 });
+
+  useEffect(() => {
+    transformRef.current = { scale, offsetX: offset.x, offsetY: offset.y };
+  }, [scale, offset]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  const clampOffset = (nextScale: number, ox: number, oy: number) => {
+    const container = containerRef.current;
+    const image = imageRef.current;
+    if (!container || !image) return { x: ox, y: oy };
+    const rect = container.getBoundingClientRect();
+    const imgRect = image.getBoundingClientRect();
+    const scaledWidth = imgRect.width * nextScale;
+    const scaledHeight = imgRect.height * nextScale;
+    const maxX = Math.max(0, (scaledWidth - rect.width) / 2);
+    const maxY = Math.max(0, (scaledHeight - rect.height) / 2);
+    return { x: Math.max(-maxX, Math.min(maxX, ox)), y: Math.max(-maxY, Math.min(maxY, oy)) };
+  };
+
+  const updateZoom = (nextScale: number, anchorX?: number, anchorY?: number) => {
+    const container = containerRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    const px = anchorX ?? rect.width / 2;
+    const py = anchorY ?? rect.height / 2;
+    const { scale: currentScale, offsetX, offsetY } = transformRef.current;
+    const k = nextScale / currentScale;
+    const nextX = px - (px - offsetX) * k;
+    const nextY = py - (py - offsetY) * k;
+    const clamped = clampOffset(nextScale, nextX, nextY);
+    setScale(nextScale);
+    setOffset(clamped);
+  };
+
+  const handleWheel = (e: React.WheelEvent) => {
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, transformRef.current.scale * Math.exp(-dy * 0.0015)));
+    const rect = containerRef.current?.getBoundingClientRect();
+    updateZoom(next, rect ? e.clientX - rect.left : undefined, rect ? e.clientY - rect.top : undefined);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (scale <= 1) return;
+    setDragging(true);
+    dragStart.current = { x: e.clientX, y: e.clientY, offsetX: offset.x, offsetY: offset.y };
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStart.current.x;
+    const dy = e.clientY - dragStart.current.y;
+    const clamped = clampOffset(scale, dragStart.current.offsetX + dx, dragStart.current.offsetY + dy);
+    setOffset(clamped);
+  };
+
+  const handlePointerUp = () => setDragging(false);
+
+  const zoomIn = () => updateZoom(Math.min(MAX_ZOOM, scale * 1.25));
+  const zoomOut = () => updateZoom(Math.max(MIN_ZOOM, scale / 1.25));
+  const resetZoom = () => {
+    setScale(1);
+    setOffset({ x: 0, y: 0 });
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="certificate-modal-title"
+    >
+      <div
+        className="relative grid max-h-[90vh] w-full max-w-6xl overflow-hidden rounded-md bg-background shadow-2xl lg:grid-cols-[1.2fr_.8fr]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-ink/80 text-ink-foreground transition-colors hover:bg-ink"
+          aria-label="Close certificate"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div
+          ref={containerRef}
+          className="relative flex min-h-[320px] items-center justify-center overflow-hidden bg-soft touch-none"
+          onWheel={handleWheel}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          style={{ cursor: scale > 1 ? (dragging ? "grabbing" : "grab") : "default" }}
+        >
+          <img
+            ref={imageRef}
+            src={certificate.image}
+            alt={`${certificate.title} certificate issued by ${certificate.issuer}`}
+            className="max-h-[70vh] w-auto max-w-full select-none object-contain transition-transform will-change-transform"
+            style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})` }}
+            draggable={false}
+          />
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-foreground/10 bg-background/90 p-1.5 shadow-lg backdrop-blur">
+            <button onClick={zoomOut} className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted" aria-label="Zoom out"><ZoomOut className="h-4 w-4" /></button>
+            <span className="min-w-[3.5rem] text-center text-xs font-mono font-semibold">{Math.round(scale * 100)}%</span>
+            <button onClick={zoomIn} className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted" aria-label="Zoom in"><ZoomIn className="h-4 w-4" /></button>
+            <button onClick={resetZoom} className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted" aria-label="Reset zoom"><RotateCcw className="h-4 w-4" /></button>
+          </div>
+        </div>
+
+        <div className="max-h-[40vh] overflow-y-auto p-6 sm:p-8 lg:max-h-[90vh]">
+          <span className="font-mono text-sm text-primary">/{certificate.number}</span>
+          <h3 id="certificate-modal-title" className="mt-3 font-display text-2xl font-black leading-tight tracking-normal sm:text-3xl">{certificate.title}</h3>
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">{certificate.issuer}</span>
+            <span className="hidden h-1 w-1 rounded-full bg-muted-foreground sm:inline" />
+            <span className="font-mono text-xs">{certificate.year}</span>
+          </div>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{certificate.description}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {certificate.skills.map((skill) => (
+              <span key={skill} className="rounded-full border border-foreground/15 bg-soft px-3 py-1.5 text-xs font-medium">{skill}</span>
+            ))}
+          </div>
+          <div className="mt-8 border-t border-border pt-6">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Verification code</p>
+            <p className="mt-2 font-mono text-sm">{certificate.code}</p>
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">Tip: scroll or pinch to zoom, drag to pan.</p>
+        </div>
+      </div>
     </div>
   );
 }
