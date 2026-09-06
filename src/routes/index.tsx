@@ -427,6 +427,13 @@ function Portfolio() {
           <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70"><span>GitHub</span><span>LinkedIn</span><span>Email</span></div>
         </div>
       </footer>
+
+      {activeCertificate && (
+        <CertificateModal
+          certificate={activeCertificate}
+          onClose={() => setActiveCertificate(null)}
+        />
+      )}
     </main>
   );
 }
