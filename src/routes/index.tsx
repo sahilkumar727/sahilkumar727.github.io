@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowRight,
@@ -21,6 +21,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { ProjectVisual } from "@/components/portfolio-project-visual";
+import { projects } from "@/lib/portfolio-projects";
 import portrait from "@/assets/sahil-hero-transparent.png";
 import tataCertificate from "@/assets/TataCertificate.jpeg.asset.json";
 import deloitteCertificate from "@/assets/DeloiteCertificate.jpeg.asset.json";
@@ -120,37 +122,6 @@ const stack = [
   { group: "Tools", items: ["Git", "GitHub", "VS Code", "Jupyter Notebook"] },
 ];
 
-const projects = [
-  {
-    number: "01",
-    title: "Amazon Product Price Prediction",
-    description: "A machine-learning workflow for understanding product signals and estimating prices from structured marketplace data.",
-    tags: ["Python", "Pandas", "Scikit-learn", "Machine Learning"],
-    motif: "price",
-  },
-  {
-    number: "02",
-    title: "MovieLens Data Analysis / Recommendation",
-    description: "An analytical recommendation study that explores viewing behavior, ratings, and patterns across the MovieLens dataset.",
-    tags: ["Python", "Pandas", "Data Analysis"],
-    motif: "movie",
-  },
-  {
-    number: "03",
-    title: "SecurePay — Fraud Detection System",
-    description: "A focused fraud-detection experience for reviewing payment risk signals through a clear, responsive interface.",
-    tags: ["React", "JavaScript", "Fraud Detection"],
-    motif: "fraud",
-  },
-  {
-    number: "04",
-    title: "Student Management System",
-    description: "A full-stack system for organizing student records with a structured backend and efficient administrative workflows.",
-    tags: ["Java", "Spring Boot", "React", "Database"],
-    motif: "student",
-  },
-];
-
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -195,6 +166,7 @@ function Portfolio() {
               {navItems.map((item) => (
                 <button key={item} onClick={() => goTo(item)} className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">{item}</button>
               ))}
+              <Link to="/projects" className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">Gallery</Link>
             </nav>
             <Button asChild className="hidden h-11 rounded-full border border-primary-foreground/35 bg-primary-foreground px-5 text-primary hover:bg-primary-foreground/90 lg:inline-flex">
               <a href="#contact">Let's Talk <ArrowUpRight /></a>
@@ -208,6 +180,7 @@ function Portfolio() {
               {navItems.map((item) => (
                 <button key={item} onClick={() => goTo(item)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">{item}</button>
               ))}
+              <Link to="/projects" onClick={() => setMenuOpen(false)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">Project Gallery</Link>
             </nav>
           )}
         </header>
@@ -319,8 +292,13 @@ function Portfolio() {
 
       <section id="projects" className="section-pad bg-background">
         <div className="mx-auto max-w-[1360px]">
-          <p data-reveal className="reveal section-label">Case studies</p>
-          <h2 data-reveal className="reveal mt-5 font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Selected Projects</h2>
+          <p data-reveal className="reveal section-label">Selected work</p>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
+            <h2 data-reveal className="reveal font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Selected Projects</h2>
+            <Button asChild variant="outline" className="rounded-full">
+              <Link to="/projects">Explore project gallery <ArrowUpRight /></Link>
+            </Button>
+          </div>
           <div className="mt-16 grid gap-20">
             {projects.map((project, index) => (
               <article key={project.title} data-reveal className="reveal project-row group grid gap-8 border-t border-foreground/20 pt-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
@@ -331,8 +309,16 @@ function Portfolio() {
                   <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{project.description}</p>
                   <div className="mt-7 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-foreground/20 px-3 py-1.5 text-xs font-medium">{tag}</span>)}</div>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Button variant="outline" className="rounded-full" title="Project link can be connected later"><Github /> GitHub</Button>
-                    <Button className="rounded-full" title="Live demo can be connected later">Live Demo <ArrowUpRight /></Button>
+                    <Button asChild variant="outline" className="rounded-full">
+                      <a href={project.github} target="_blank" rel="noreferrer"><Github /> GitHub</a>
+                    </Button>
+                    {project.demo ? (
+                      <Button asChild className="rounded-full">
+                        <a href={project.demo} target="_blank" rel="noreferrer">Live Demo <ArrowUpRight /></a>
+                      </Button>
+                    ) : (
+                      <span className="inline-flex h-10 items-center gap-2 rounded-full border border-foreground/15 px-4 text-sm text-muted-foreground">Demo not published</span>
+                    )}
                   </div>
                 </div>
               </article>
@@ -440,20 +426,6 @@ function Portfolio() {
 
 function Info({ label, value }: { label: string; value: string }) {
   return <div><dt className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{label}</dt><dd className="mt-2 text-sm font-semibold leading-snug">{value}</dd></div>;
-}
-
-function ProjectVisual({ motif, number }: { motif: string; number: string }) {
-  return (
-    <div className={`project-visual project-${motif} relative aspect-[4/3] overflow-hidden rounded-md border border-foreground/10`}>
-      <div className="absolute inset-5 rounded-sm border border-current/20 sm:inset-8" />
-      <span className="absolute left-8 top-7 font-mono text-xs uppercase tracking-[0.18em] sm:left-12 sm:top-11">Sahil / Lab</span>
-      {motif === "price" && <><div className="chart-line" /><span className="absolute bottom-12 left-12 font-display text-7xl font-black">₹</span></>}
-      {motif === "movie" && <><div className="film-strip" /><Play className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2" /></>}
-      {motif === "fraud" && <><div className="radar" /><span className="absolute bottom-10 left-10 rounded-full border border-current/30 px-4 py-2 font-mono text-xs">RISK / 07</span></>}
-      {motif === "student" && <><div className="student-grid">{Array.from({ length: 9 }).map((_, i) => <span key={i} />)}</div><Database className="absolute bottom-10 right-10 h-12 w-12" /></>}
-      <span className="absolute bottom-7 right-8 font-display text-8xl font-black opacity-15 sm:bottom-8 sm:right-12 sm:text-9xl">{number}</span>
-    </div>
-  );
 }
 
 const MIN_ZOOM = 1;
