@@ -261,8 +261,8 @@
 .certificate-card:hover h3 { color: var(--primary); }
 .project-visual { transition: transform 550ms cubic-bezier(.2,.8,.2,1); }
 .project-row:hover .project-visual { transform: scale(.985); }
-.project-price { color: oklch(0.21 0.04 145); background: oklch(0.86 0.16 145); }
-.project-fraud { color: oklch(0.17 0.02 28); background: oklch(0.64 0.23 29); }
+.project-price { color: var(--foreground); background: var(--soft); }
+.project-fraud { color: var(--foreground); background: var(--primary); }
 .project-opportunity { color: var(--ink-foreground); background: var(--ink); }
 .chart-line { position: absolute; inset: 27% 14% 25%; border-bottom: 3px solid currentColor; transform: skewY(-14deg); }
 .chart-line::before, .chart-line::after { position: absolute; content: ""; border-radius: 999px; background: currentColor; }
