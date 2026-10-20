@@ -175,6 +175,7 @@ function Portfolio() {
     const introduction = new SpeechSynthesisUtterance(
       "Hi, I'm Sahil Kumar. I'm a B.Tech Computer Science Engineering student passionate about data science, machine learning, and software engineering. I build data-driven solutions, machine learning models, and modern software applications. Explore my projects and get in touch.",
     );
+    introduction.lang = "en-IN";
     introduction.rate = 0.95;
     const finishIntroduction = () => {
       if (introRef.current === introduction) {
