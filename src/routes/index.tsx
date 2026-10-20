@@ -126,8 +126,10 @@ function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [audioReady, setAudioReady] = useState(false);
+  const [audioUnsupported, setAudioUnsupported] = useState(false);
   const [activeCertificate, setActiveCertificate] = useState<typeof certificates[number] | null>(null);
   const portraitRef = useRef<HTMLImageElement>(null);
+  const introRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -150,9 +152,44 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+
   const goTo = (label: string) => {
     setMenuOpen(false);
     document.getElementById(label.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const toggleVoiceIntro = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setAudioUnsupported(true);
+      return;
+    }
+
+    if (audioReady) {
+      window.speechSynthesis.cancel();
+      introRef.current = null;
+      setAudioReady(false);
+      return;
+    }
+
+    const introduction = new SpeechSynthesisUtterance(
+      "Hi, I'm Sahil Kumar. I'm a B.Tech Computer Science Engineering student passionate about data science, machine learning, and software engineering. I build data-driven solutions, machine learning models, and modern software applications. Explore my projects and get in touch.",
+    );
+    introduction.lang = "en-IN";
+    introduction.rate = 0.95;
+    const finishIntroduction = () => {
+      if (introRef.current === introduction) {
+        introRef.current = null;
+        setAudioReady(false);
+      }
+    };
+    introduction.onend = finishIntroduction;
+    introduction.onerror = finishIntroduction;
+    introRef.current = introduction;
+    setAudioUnsupported(false);
+    setAudioReady(true);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(introduction);
   };
 
   return (
@@ -209,9 +246,9 @@ function Portfolio() {
             <div className="portrait-halo absolute left-1/2 top-[43%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground/10 sm:h-[470px] sm:w-[470px]" aria-hidden="true" />
             <img ref={portraitRef} src={portrait} alt="Sahil Kumar in a navy suit" className="portrait-image absolute bottom-[-2px] left-1/2 z-10 h-[610px] max-w-none -translate-x-1/2 object-contain sm:h-[720px] lg:left-[54%] lg:h-[min(80vh,900px)]" />
 
-            <button onClick={() => setAudioReady((value) => !value)} className="voice-pill absolute left-0 top-8 z-30 flex items-center gap-3 rounded-full border border-primary-foreground/30 bg-primary/70 p-2 pr-5 text-left backdrop-blur-md sm:left-8 lg:left-[-3%] lg:top-[22%]" aria-label="Toggle voice introduction preview">
+            <button onClick={toggleVoiceIntro} className="voice-pill absolute left-0 top-8 z-30 flex items-center gap-3 rounded-full border border-primary-foreground/30 bg-primary/70 p-2 pr-5 text-left backdrop-blur-md sm:left-8 lg:left-[-3%] lg:top-[22%]" aria-label={audioUnsupported ? "Speech playback unavailable" : audioReady ? "Stop introduction" : "Listen to my introduction"}>
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-foreground text-primary">{audioReady ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}</span>
-              <span><span className="block text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">Voice note</span><span className="text-sm font-semibold">{audioReady ? "Audio coming soon" : "Listen to my intro"}</span></span>
+              <span><span className="block text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">Browser voice</span><span className="text-sm font-semibold">{audioUnsupported ? "Speech unavailable" : audioReady ? "Stop introduction" : "Listen to my intro"}</span></span>
             </button>
 
             <aside className="intro-card absolute bottom-5 left-1/2 z-30 w-[min(92vw,390px)] -translate-x-1/2 rounded-md bg-card p-5 text-card-foreground shadow-2xl sm:bottom-8 sm:left-auto sm:right-0 sm:translate-x-0 lg:bottom-[9%] lg:right-[-1%]">
