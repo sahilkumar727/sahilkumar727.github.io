@@ -309,7 +309,7 @@ function Portfolio() {
                   <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{project.description}</p>
                   <div className="mt-7 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-foreground/20 px-3 py-1.5 text-xs font-medium">{tag}</span>)}</div>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <Button asChild variant="outline" className="rounded-full">
+                    <Button asChild variant="outline" className="rounded-full hover:bg-primary-foreground/90 hover:text-primary">
                       <a href={project.github} target="_blank" rel="noreferrer"><Github /> GitHub</a>
                     </Button>
                     {project.demo ? (
