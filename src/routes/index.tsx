@@ -176,8 +176,14 @@ function Portfolio() {
       "Hi, I'm Sahil Kumar. I'm a B.Tech Computer Science Engineering student passionate about data science, machine learning, and software engineering. I build data-driven solutions, machine learning models, and modern software applications. Explore my projects and get in touch.",
     );
     introduction.rate = 0.95;
-    introduction.onend = () => setAudioReady(false);
-    introduction.onerror = () => setAudioReady(false);
+    const finishIntroduction = () => {
+      if (introRef.current === introduction) {
+        introRef.current = null;
+        setAudioReady(false);
+      }
+    };
+    introduction.onend = finishIntroduction;
+    introduction.onerror = finishIntroduction;
     introRef.current = introduction;
     setAudioUnsupported(false);
     setAudioReady(true);
