@@ -67,7 +67,7 @@ function ProjectGallery() {
                   ))}
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Button asChild variant="outline" className="rounded-full">
+                  <Button asChild variant="outline" className="rounded-full hover:bg-primary-foreground/90 hover:text-primary">
                     <a href={project.github} target="_blank" rel="noreferrer"><Github /> GitHub repository <ArrowUpRight /></a>
                   </Button>
                   {project.demo ? (
