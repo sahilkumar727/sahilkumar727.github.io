@@ -3,4 +3,4 @@
 - [x] Add a dedicated project gallery page with route-specific metadata and navigation.
 - [x] Remove the Student Management System project.
 - [x] Validate the portfolio and gallery page.
-- [ ] Add Sahil's real voice intro recording to the hero play control after an audio file is provided; browser playback requires a user gesture and cannot reliably autoplay with sound.
+- [ ] Add a concise spoken portfolio introduction to the hero play control using the browser's built-in speech voice; clearly present it as a generated voice, not Sahil's recorded voice.
