@@ -171,6 +171,14 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    // Warm up the voice list: browsers load speech voices asynchronously.
+    window.speechSynthesis?.getVoices();
+    const warm = () => window.speechSynthesis?.getVoices();
+    window.speechSynthesis?.addEventListener?.("voiceschanged", warm);
+    return () => window.speechSynthesis?.removeEventListener?.("voiceschanged", warm);
+  }, []);
+
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   const goTo = (label: string) => {
