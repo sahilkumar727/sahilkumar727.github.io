@@ -29,6 +29,7 @@ import deloitteCertificate from "@/assets/DeloiteCertificate.jpeg.asset.json";
 import aiCertificate from "@/assets/AICertificate.jpeg.asset.json";
 import genCertificate from "@/assets/GenCertificate.jpeg.asset.json";
 import powerBICertificate from "@/assets/PowerBICertificate.jpeg.asset.json";
+import adverkCertificate from "@/assets/AdverkCertificate.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,9 +54,27 @@ export const Route = createFileRoute("/")({
 
 const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Certificates", "Contact"];
 
-const certificates = [
+const certificates: Array<{
+  number: string;
+  title: string;
+  issuer: string;
+  year: string;
+  description: string;
+  skills: string[];
+  image: string;
+  code?: string;
+}> = [
   {
     number: "01",
+    title: "Data Science Course Completion",
+    issuer: "Adverk",
+    year: "03 January 2026",
+    description: "Completed the Adverk Data Science course, covering end-to-end data science practice from analysis to applied modelling.",
+    skills: ["Data Science", "Course Completion"],
+    image: adverkCertificate.url,
+  },
+  {
+    number: "02",
     title: "GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata (via Forage)",
     year: "June 2026",
