@@ -441,7 +441,7 @@ function Portfolio() {
                       <span key={skill} className="rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-medium">{skill}</span>
                     ))}
                   </div>
-                  <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {certificate.code}</p>
+                  {certificate.code && <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {certificate.code}</p>}
                 </div>
               </article>
             ))}
@@ -636,10 +636,12 @@ function CertificateModal({
               <span key={skill} className="rounded-full border border-foreground/15 bg-soft px-3 py-1.5 text-xs font-medium">{skill}</span>
             ))}
           </div>
-          <div className="mt-8 border-t border-border pt-6">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Verification code</p>
-            <p className="mt-2 font-mono text-sm">{certificate.code}</p>
-          </div>
+          {certificate.code && (
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Verification code</p>
+              <p className="mt-2 font-mono text-sm">{certificate.code}</p>
+            </div>
+          )}
           <p className="mt-6 text-xs text-muted-foreground">Tip: scroll or pinch to zoom, drag to pan.</p>
         </div>
       </div>
