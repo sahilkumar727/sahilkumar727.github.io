@@ -29,6 +29,7 @@ import deloitteCertificate from "@/assets/DeloiteCertificate.jpeg.asset.json";
 import aiCertificate from "@/assets/AICertificate.jpeg.asset.json";
 import genCertificate from "@/assets/GenCertificate.jpeg.asset.json";
 import powerBICertificate from "@/assets/PowerBICertificate.jpeg.asset.json";
+import adverkCertificate from "@/assets/AdverkCertificate.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,9 +54,27 @@ export const Route = createFileRoute("/")({
 
 const navItems = ["Home", "About", "Expertise", "Skills", "Projects", "Experience", "Certificates", "Contact"];
 
-const certificates = [
+const certificates: Array<{
+  number: string;
+  title: string;
+  issuer: string;
+  year: string;
+  description: string;
+  skills: string[];
+  image: string;
+  code?: string;
+}> = [
   {
     number: "01",
+    title: "Data Science Course Completion",
+    issuer: "Adverk",
+    year: "03 January 2026",
+    description: "Completed the Adverk Data Science course, covering end-to-end data science practice from analysis to applied modelling.",
+    skills: ["Data Science", "Course Completion"],
+    image: adverkCertificate.url,
+  },
+  {
+    number: "02",
     title: "GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata (via Forage)",
     year: "June 2026",
@@ -65,7 +84,7 @@ const certificates = [
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "02",
+    number: "03",
     title: "Data Analytics Job Simulation",
     issuer: "Deloitte (via Forage)",
     year: "July 2026",
@@ -75,7 +94,7 @@ const certificates = [
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "03",
+    number: "04",
     title: "Artificial Intelligence Beginners Guide",
     issuer: "Simplilearn SkillUp",
     year: "14 October 2025",
@@ -85,7 +104,7 @@ const certificates = [
     code: "9169063",
   },
   {
-    number: "04",
+    number: "05",
     title: "Introduction to Generative AI",
     issuer: "Google Cloud · Simplilearn SkillUp",
     year: "12 October 2025",
@@ -95,7 +114,7 @@ const certificates = [
     code: "9150583",
   },
   {
-    number: "05",
+    number: "06",
     title: "Power BI for Beginners",
     issuer: "Microsoft · Simplilearn SkillUp",
     year: "11 October 2025",
@@ -422,7 +441,7 @@ function Portfolio() {
                       <span key={skill} className="rounded-full border border-foreground/15 bg-background px-3 py-1.5 text-xs font-medium">{skill}</span>
                     ))}
                   </div>
-                  <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {certificate.code}</p>
+                  {certificate.code && <p className="mt-6 font-mono text-[0.7rem] uppercase tracking-wide text-muted-foreground">Verification code · {certificate.code}</p>}
                 </div>
               </article>
             ))}
@@ -617,10 +636,12 @@ function CertificateModal({
               <span key={skill} className="rounded-full border border-foreground/15 bg-soft px-3 py-1.5 text-xs font-medium">{skill}</span>
             ))}
           </div>
-          <div className="mt-8 border-t border-border pt-6">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Verification code</p>
-            <p className="mt-2 font-mono text-sm">{certificate.code}</p>
-          </div>
+          {certificate.code && (
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Verification code</p>
+              <p className="mt-2 font-mono text-sm">{certificate.code}</p>
+            </div>
+          )}
           <p className="mt-6 text-xs text-muted-foreground">Tip: scroll or pinch to zoom, drag to pan.</p>
         </div>
       </div>
