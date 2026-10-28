@@ -84,7 +84,7 @@ const certificates: Array<{
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "02",
+    number: "03",
     title: "Data Analytics Job Simulation",
     issuer: "Deloitte (via Forage)",
     year: "July 2026",
@@ -94,7 +94,7 @@ const certificates: Array<{
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "03",
+    number: "04",
     title: "Artificial Intelligence Beginners Guide",
     issuer: "Simplilearn SkillUp",
     year: "14 October 2025",
@@ -104,7 +104,7 @@ const certificates: Array<{
     code: "9169063",
   },
   {
-    number: "04",
+    number: "05",
     title: "Introduction to Generative AI",
     issuer: "Google Cloud · Simplilearn SkillUp",
     year: "12 October 2025",
@@ -114,7 +114,7 @@ const certificates: Array<{
     code: "9150583",
   },
   {
-    number: "05",
+    number: "06",
     title: "Power BI for Beginners",
     issuer: "Microsoft · Simplilearn SkillUp",
     year: "11 October 2025",
