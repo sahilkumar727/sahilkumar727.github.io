@@ -171,6 +171,14 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    // Warm up the voice list: browsers load speech voices asynchronously.
+    window.speechSynthesis?.getVoices();
+    const warm = () => window.speechSynthesis?.getVoices();
+    window.speechSynthesis?.addEventListener?.("voiceschanged", warm);
+    return () => window.speechSynthesis?.removeEventListener?.("voiceschanged", warm);
+  }, []);
+
   useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   const goTo = (label: string) => {
@@ -191,11 +199,22 @@ function Portfolio() {
       return;
     }
 
+    const voices = window.speechSynthesis.getVoices();
     const introduction = new SpeechSynthesisUtterance(
       "Hi, I'm Sahil Kumar. I'm a B.Tech Computer Science Engineering student passionate about data science, machine learning, and software engineering. I build data-driven solutions, machine learning models, and modern software applications. Explore my projects and get in touch.",
     );
     introduction.lang = "en-IN";
     introduction.rate = 0.95;
+    introduction.pitch = 0.95;
+    const indianVoice =
+      voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-in" && /male|heera|ravi|prabhat|rishi/i.test(v.name))
+      ?? voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-in" && !/female|swara|lekha|kalpana|neerja|veena/i.test(v.name))
+      ?? voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-in");
+    if (indianVoice) {
+      introduction.voice = indianVoice;
+    } else {
+      introduction.pitch = 0.85;
+    }
     const finishIntroduction = () => {
       if (introRef.current === introduction) {
         introRef.current = null;
