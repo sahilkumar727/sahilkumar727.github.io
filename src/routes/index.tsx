@@ -457,8 +457,8 @@ function Portfolio() {
           <p className="mt-10 max-w-xl text-lg text-primary-foreground/75">Have an idea, project or opportunity? I’d love to hear about it.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button size="lg" className="h-13 rounded-full bg-primary-foreground px-7 text-primary hover:bg-primary-foreground/90" title="Contact details can be connected when provided">Let's Talk <ArrowUpRight /></Button>
-            <Button size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary" title="LinkedIn profile can be connected when provided"><Linkedin /> LinkedIn</Button>
-            <Button size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary" title="GitHub profile can be connected when provided"><Github /> GitHub</Button>
+            <Button size="lg" variant="outline" asChild className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://www.linkedin.com/in/sahilkumar121" target="_blank" rel="noreferrer"><Linkedin /> LinkedIn <ArrowUpRight /></a></Button>
+            <Button size="lg" variant="outline" asChild className="h-13 rounded-full border-primary-foreground/40 bg-transparent px-7 text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="https://github.com/sahilkumar727" target="_blank" rel="noreferrer"><Github /> GitHub <ArrowUpRight /></a></Button>
           </div>
         </div>
       </section>
@@ -466,7 +466,11 @@ function Portfolio() {
       <footer className="bg-ink px-5 py-10 text-ink-foreground sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-[1360px] gap-8 border-t border-ink-foreground/20 pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
           <div><p className="font-display text-4xl font-black">Sahil<span className="text-primary-bright">.</span></p><p className="mt-2 text-sm text-ink-foreground/55">Data Scientist × Software Engineer</p></div>
-          <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70"><span>GitHub</span><span>LinkedIn</span><span>Email</span></div>
+          <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70">
+            <a href="https://github.com/sahilkumar727" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary-foreground">GitHub</a>
+            <a href="https://www.linkedin.com/in/sahilkumar121" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary-foreground">LinkedIn</a>
+            <span>Email</span>
+          </div>
         </div>
       </footer>
 
