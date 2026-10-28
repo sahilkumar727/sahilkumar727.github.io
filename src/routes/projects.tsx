@@ -87,7 +87,11 @@ function ProjectGallery() {
       <footer className="bg-ink px-5 py-8 text-ink-foreground sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4">
           <p className="font-display text-xl font-black">Sahil<span className="text-primary-bright">.</span></p>
-          <Link to="/" className="text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground">Return to portfolio</Link>
+          <div className="flex items-center gap-5 text-sm text-ink-foreground/70">
+            <a href="https://github.com/sahilkumar727" target="_blank" rel="noreferrer" className="transition-colors hover:text-ink-foreground">GitHub</a>
+            <a href="https://www.linkedin.com/in/sahilkumar121" target="_blank" rel="noreferrer" className="transition-colors hover:text-ink-foreground">LinkedIn</a>
+            <Link to="/" className="text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground">Return to portfolio</Link>
+          </div>
         </div>
       </footer>
     </main>
