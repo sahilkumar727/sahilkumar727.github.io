@@ -204,7 +204,7 @@ function Portfolio() {
       "Hi, I'm Sahil Kumar. I'm a B.Tech Computer Science Engineering student passionate about data science, machine learning, and software engineering. I build data-driven solutions, machine learning models, and modern software applications. Explore my projects and get in touch.",
     );
     introduction.lang = "en-GB";
-    introduction.rate = 0.95;
+    introduction.rate = 1.15;
     introduction.pitch = 0.95;
     const englishVoice =
       voices.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-gb" && /male|daniel|arthur|oliver|george|ryan|thomas/i.test(v.name))
