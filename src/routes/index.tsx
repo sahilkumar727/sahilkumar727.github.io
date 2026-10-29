@@ -234,7 +234,7 @@ function Portfolio() {
 
   return (
     <main className="overflow-hidden bg-background text-foreground">
-      <section id="home" className="hero relative isolate min-h-[760px] overflow-hidden bg-primary text-primary-foreground lg:min-h-screen">
+      <section id="home" className="hero relative min-h-[760px] overflow-hidden bg-primary text-primary-foreground lg:min-h-screen">
         <div className="hero-grid absolute inset-0 opacity-30" aria-hidden="true" />
         <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : ""}`}>
           <div className="mx-auto grid h-20 max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:px-12">
