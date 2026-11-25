@@ -17,6 +17,7 @@ export const projects: PortfolioProject[] = [
     tags: ["Java", "Machine Learning", "Python", "React"],
     motif: "fraud",
     github: "https://github.com/sahilkumar727/credit-card-fraud-detection",
+    demo: "https://credit-card-fraud-detection-tan.vercel.app/",
   },
   {
     number: "02",
