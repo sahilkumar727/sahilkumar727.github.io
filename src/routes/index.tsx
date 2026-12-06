@@ -31,6 +31,7 @@ import genCertificate from "@/assets/GenCertificate.jpeg.asset.json";
 import powerBICertificate from "@/assets/PowerBICertificate.jpeg.asset.json";
 import adverkCertificate from "@/assets/AdverkCertificate.jpeg.asset.json";
 import kaggleDeepLearningCertificate from "@/assets/KaggleDeepLearningCertificate.jpeg.asset.json";
+import ciscoCybersecurityCertificate from "@/assets/CiscoCybersecurityCertificate.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -67,6 +68,16 @@ const certificates: Array<{
 }> = [
   {
     number: "01",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    year: "06 December 2026",
+    description: "Successfully completed Cisco Networking Academy's Introduction to Cybersecurity course.",
+    skills: ["Cybersecurity"],
+    image: ciscoCybersecurityCertificate.url,
+    code: "4bc43a7a-5937-4863-8171-4f9b542669d8",
+  },
+  {
+    number: "02",
     title: "Intro to Deep Learning",
     issuer: "Kaggle",
     year: "14 November 2026",
@@ -75,7 +86,7 @@ const certificates: Array<{
     image: kaggleDeepLearningCertificate.url,
   },
   {
-    number: "02",
+    number: "03",
     title: "Data Science Course Completion",
     issuer: "Adverk",
     year: "03 January 2026",
@@ -84,7 +95,7 @@ const certificates: Array<{
     image: adverkCertificate.url,
   },
   {
-    number: "03",
+    number: "04",
     title: "GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata (via Forage)",
     year: "June 2026",
@@ -94,7 +105,7 @@ const certificates: Array<{
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "04",
+    number: "05",
     title: "Data Analytics Job Simulation",
     issuer: "Deloitte (via Forage)",
     year: "July 2026",
@@ -104,7 +115,7 @@ const certificates: Array<{
     code: "6a3bc704281f57aab1cf59be",
   },
   {
-    number: "05",
+    number: "06",
     title: "Artificial Intelligence Beginners Guide",
     issuer: "Simplilearn SkillUp",
     year: "14 October 2025",
@@ -114,7 +125,7 @@ const certificates: Array<{
     code: "9169063",
   },
   {
-    number: "06",
+    number: "07",
     title: "Introduction to Generative AI",
     issuer: "Google Cloud · Simplilearn SkillUp",
     year: "12 October 2025",
@@ -124,7 +135,7 @@ const certificates: Array<{
     code: "9150583",
   },
   {
-    number: "07",
+    number: "08",
     title: "Power BI for Beginners",
     issuer: "Microsoft · Simplilearn SkillUp",
     year: "11 October 2025",
