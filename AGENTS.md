@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep shared portfolio project data and reusable project artwork outside route files so the home section and gallery stay consistent.
+- Keep the deployable site as prerendered static files in `dist/`; preserve TanStack Start for the editor-compatible source app while GitHub Pages serves the static artifact without a server.

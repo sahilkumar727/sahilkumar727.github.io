@@ -6,10 +6,29 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const githubRepositoryParts = process.env["GITHUB_REPOSITORY"]?.split("/");
+const githubOwner = githubRepositoryParts?.[0];
+const githubRepository = githubRepositoryParts?.[1];
+const isUserOrOrganizationSite =
+  typeof githubOwner === "string" &&
+  typeof githubRepository === "string" &&
+  githubRepository.toLowerCase() === `${githubOwner.toLowerCase()}.github.io`;
+const base =
+  process.env["GITHUB_ACTIONS"] === "true" && githubRepository && !isUserOrOrganizationSite
+    ? `/${githubRepository}/`
+    : "/";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    pages: [{ path: "/" }, { path: "/projects" }],
+    prerender: {
+      enabled: true,
+      autoStaticPathsDiscovery: false,
+      crawlLinks: false,
+    },
   },
+  vite: { base },
 });

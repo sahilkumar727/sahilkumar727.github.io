@@ -1,24 +1,24 @@
-# Portfolio
+# Sahil Kumar — Portfolio
 
-“This is my personal photo. Use this exact photo of Sahil Kumar as the hero portrait. Do not replace it with an AI-generated or stock person. Keep my facial identity unchanged.”
+A personal portfolio built with React, TypeScript, Vite, and TanStack Start. The production build prerenders the portfolio and project gallery into static files; no application server is needed to serve the generated site.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b54f4ef9-766d-4192-9703-c6a5ae531b02).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Build the static site
+
+```sh
+npm run build
+```
+
+The build writes the deployable site to `dist/`, with `dist/index.html` at the root and the project gallery under `dist/projects/`.
+
+## Deploy to GitHub Pages
+
+The GitHub Actions workflow deploys `dist/` when changes are pushed to `main` or when started manually. It automatically applies the repository path for GitHub Pages project sites.
+
+GitHub Pages supplies the final address based on the account and repository. Project sites generally use `https://OWNER.github.io/REPOSITORY/`; account or organization sites use the repository named `OWNER.github.io`.
