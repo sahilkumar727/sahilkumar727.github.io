@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 
 import { ProjectVisual } from "@/components/portfolio-project-visual";
@@ -32,9 +32,9 @@ function ProjectGallery() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="border-b border-foreground/15 px-5 py-5 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4">
-          <Link to="/" className="font-display text-2xl font-black">Sahil<span className="text-primary">.</span></Link>
+          <a href="../" className="font-display text-2xl font-black">Sahil<span className="text-primary">.</span></a>
           <Button asChild variant="outline" className="rounded-full">
-            <Link to="/"><ArrowLeft /> Back to portfolio</Link>
+            <a href="../"><ArrowLeft /> Back to portfolio</a>
           </Button>
         </div>
       </header>
@@ -90,7 +90,7 @@ function ProjectGallery() {
           <div className="flex items-center gap-5 text-sm text-ink-foreground/70">
             <a href="https://github.com/sahilkumar727" target="_blank" rel="noreferrer" className="transition-colors hover:text-ink-foreground">GitHub</a>
             <a href="https://www.linkedin.com/in/sahilkumar121" target="_blank" rel="noreferrer" className="transition-colors hover:text-ink-foreground">LinkedIn</a>
-            <Link to="/" className="text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground">Return to portfolio</Link>
+            <a href="../" className="text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground">Return to portfolio</a>
           </div>
         </div>
       </footer>

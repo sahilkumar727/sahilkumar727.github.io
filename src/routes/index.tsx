@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDown,
   ArrowRight,
@@ -264,7 +264,7 @@ function Portfolio() {
               {navItems.map((item) => (
                 <button key={item} onClick={() => goTo(item)} className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">{item}</button>
               ))}
-              <Link to="/projects" className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">Gallery</Link>
+              <a href="projects/" className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">Gallery</a>
             </nav>
             <Button asChild className="hidden h-11 rounded-full border border-primary-foreground/35 bg-primary-foreground px-5 text-primary hover:bg-primary-foreground/90 lg:inline-flex">
               <a href="#contact">Let's Talk <ArrowUpRight /></a>
@@ -278,7 +278,7 @@ function Portfolio() {
               {navItems.map((item) => (
                 <button key={item} onClick={() => goTo(item)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">{item}</button>
               ))}
-              <Link to="/projects" onClick={() => setMenuOpen(false)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">Project Gallery</Link>
+              <a href="projects/" onClick={() => setMenuOpen(false)} className="border-b border-primary-foreground/15 py-3 text-left text-sm font-semibold uppercase">Project Gallery</a>
             </nav>
           )}
         </header>
@@ -394,7 +394,7 @@ function Portfolio() {
           <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
             <h2 data-reveal className="reveal font-display text-[clamp(3.6rem,7vw,8rem)] font-black leading-none tracking-normal">Selected Projects</h2>
             <Button asChild variant="outline" className="rounded-full">
-              <Link to="/projects">Explore project gallery <ArrowUpRight /></Link>
+              <a href="projects/">Explore project gallery <ArrowUpRight /></a>
             </Button>
           </div>
           <div className="mt-16 grid gap-20">
