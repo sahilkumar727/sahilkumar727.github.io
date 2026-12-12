@@ -19,6 +19,8 @@ const base =
     : "/";
 
 export default defineConfig({
+  // Use Nitro’s Vercel preset for the production deployment.
+  nitro: { preset: "vercel" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
