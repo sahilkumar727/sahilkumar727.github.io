@@ -305,7 +305,7 @@ function Portfolio() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-16 min-h-[650px] lg:mt-0 lg:h-[calc(100vh-5rem)] lg:min-h-[700px]">
+          <div className="hero-portrait-stage relative z-10 mt-16 min-h-[650px] lg:mt-0 lg:h-[calc(100vh-5rem)] lg:min-h-[700px]">
             <div className="portrait-orbit absolute left-1/2 top-[45%] h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-foreground/25 sm:h-[580px] sm:w-[580px] lg:h-[min(42vw,650px)] lg:w-[min(42vw,650px)]" aria-hidden="true" />
             <div className="portrait-halo absolute left-1/2 top-[43%] h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-foreground/10 sm:h-[470px] sm:w-[470px]" aria-hidden="true" />
             <img ref={portraitRef} src={portrait} alt="Sahil Kumar in a navy suit" className="portrait-image absolute bottom-[-2px] left-1/2 z-10 h-[610px] max-w-none -translate-x-1/2 object-contain sm:h-[720px] lg:left-[54%] lg:h-[min(80vh,900px)]" />

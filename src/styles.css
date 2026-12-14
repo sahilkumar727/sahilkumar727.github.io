@@ -366,3 +366,62 @@ img, svg, video, canvas { max-width: 100%; }
     object-position: bottom center !important;
   }
 }
+
+
+/* Mobile hero composition: keep the portrait centered and place the intro card below the face. */
+@media (max-width: 639px) {
+  .hero-portrait-stage {
+    min-height: 790px !important;
+    margin-top: 1.5rem !important;
+  }
+  .hero-portrait-stage .portrait-image {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 245px !important;
+    width: auto !important;
+    height: min(120vw, 480px) !important;
+    max-width: min(100vw, 480px) !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+    transform: translateX(-50%) !important;
+  }
+  .hero-portrait-stage .portrait-orbit {
+    top: 34% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  .hero-portrait-stage .portrait-halo {
+    top: 34% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  .hero-portrait-stage .intro-card {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 0.75rem !important;
+    width: min(88vw, 350px) !important;
+    padding: 1rem !important;
+    transform: translateX(-50%) !important;
+  }
+  .hero-portrait-stage .intro-card > p:first-of-type {
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+  }
+  .hero-portrait-stage .intro-card > p:nth-of-type(2) {
+    margin-top: 0.4rem !important;
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+  }
+  .hero-portrait-stage .intro-card dl {
+    margin-top: 0.8rem !important;
+    padding-top: 0.7rem !important;
+    gap: 0.5rem !important;
+  }
+  .hero-portrait-stage .intro-card dd {
+    font-size: 0.68rem !important;
+    line-height: 1.35 !important;
+  }
+}
