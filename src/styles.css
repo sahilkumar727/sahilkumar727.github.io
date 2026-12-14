@@ -425,3 +425,42 @@ img, svg, video, canvas { max-width: 100%; }
     line-height: 1.35 !important;
   }
 }
+
+
+/* Final mobile fix: the hero portrait stage must span the viewport, not a narrow grid track. */
+@media (max-width: 639px) {
+  .hero-portrait-stage {
+    display: block !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: 0 !important;
+    min-height: 790px !important;
+    overflow: visible !important;
+  }
+  .hero-portrait-stage .portrait-image {
+    left: 50vw !important;
+    right: auto !important;
+    bottom: 245px !important;
+    width: auto !important;
+    height: min(120vw, 480px) !important;
+    max-width: min(94vw, 480px) !important;
+    max-height: none !important;
+    transform: translateX(-50%) !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+  }
+  .hero-portrait-stage .intro-card {
+    left: 50vw !important;
+    right: auto !important;
+    bottom: 0.75rem !important;
+    width: min(88vw, 350px) !important;
+    max-width: calc(100vw - 2rem) !important;
+    padding: 1rem !important;
+    transform: translateX(-50%) !important;
+  }
+  .hero-portrait-stage .portrait-orbit,
+  .hero-portrait-stage .portrait-halo {
+    left: 50vw !important;
+  }
+}
