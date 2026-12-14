@@ -464,3 +464,89 @@ img, svg, video, canvas { max-width: 100%; }
     left: 50vw !important;
   }
 }
+
+
+/* Definitive phone layout: make the hero content a full-viewport column.
+   This avoids grid-track positioning that was pushing the portrait/card off-screen. */
+@media (max-width: 639px) {
+  .hero-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    margin-left: calc(50% - 50vw) !important;
+    padding: 7.5rem 0 2rem !important;
+    gap: 0 !important;
+  }
+  .hero-layout > div:first-child {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 1.25rem !important;
+    margin: 0 !important;
+  }
+  .hero-layout > .hero-portrait-stage {
+    display: block !important;
+    position: relative !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 790px !important;
+    height: 790px !important;
+    margin: 1rem 0 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .hero-layout .hero-portrait-stage .portrait-image {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 250px !important;
+    display: block !important;
+    width: auto !important;
+    height: min(112vw, 460px) !important;
+    max-width: 94vw !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    animation: none !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+  .hero-layout .hero-portrait-stage .portrait-orbit,
+  .hero-layout .hero-portrait-stage .portrait-halo {
+    left: 50% !important;
+  }
+  .hero-layout .hero-portrait-stage .intro-card {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: 0.75rem !important;
+    width: min(88vw, 350px) !important;
+    max-width: calc(100vw - 2rem) !important;
+    margin: 0 !important;
+    padding: 1rem !important;
+    transform: translateX(-50%) !important;
+    animation: none !important;
+  }
+  .hero-layout .hero-portrait-stage .intro-card > p:first-of-type {
+    font-size: 1.2rem !important;
+    line-height: 1.25 !important;
+  }
+  .hero-layout .hero-portrait-stage .intro-card > p:nth-of-type(2) {
+    margin-top: 0.4rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+  }
+  .hero-layout .hero-portrait-stage .intro-card dl {
+    margin-top: 0.75rem !important;
+    padding-top: 0.65rem !important;
+    gap: 0.45rem !important;
+  }
+  .hero-layout .hero-portrait-stage .intro-card dd {
+    font-size: 0.66rem !important;
+    line-height: 1.3 !important;
+  }
+}

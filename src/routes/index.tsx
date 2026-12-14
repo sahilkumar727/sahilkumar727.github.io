@@ -283,7 +283,7 @@ function Portfolio() {
           )}
         </header>
 
-        <div className="relative mx-auto grid min-h-[760px] max-w-[1480px] items-center px-5 pb-24 pt-28 sm:px-8 lg:min-h-screen lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:pb-12 lg:pt-24">
+        <div className="hero-layout relative mx-auto grid min-h-[760px] max-w-[1480px] items-center px-5 pb-24 pt-28 sm:px-8 lg:min-h-screen lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:pb-12 lg:pt-24">
           <div className="relative z-20 max-w-4xl pt-5 lg:pt-0">
             <p className="hero-reveal mb-5 text-xs font-bold uppercase tracking-[0.22em] text-primary-foreground/75 sm:text-sm">Data Science × Software Engineering</p>
             <h1 className="font-display hero-reveal text-[clamp(3.2rem,6.5vw,7.6rem)] font-black leading-[0.88] tracking-normal">
