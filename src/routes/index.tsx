@@ -300,7 +300,7 @@ function Portfolio() {
                 <a href="#contact">Contact Me <ArrowUpRight /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-13 rounded-full border-primary-foreground/45 bg-transparent px-6 text-primary-foreground shadow-none hover:-translate-y-1 hover:bg-primary-foreground hover:text-primary">
-                <a href="/Sahil_Kumar_Resume.docx" download="Sahil_Kumar_Resume.docx">Download Resume <ArrowDown /></a>
+                <a href="/Sahil_Kumar_Resume.docx" download="Sahil_Kumar_Resume.docx">Download Resume <ArrowDown className="animate-bounce" /></a>
               </Button>
             </div>
           </div>
