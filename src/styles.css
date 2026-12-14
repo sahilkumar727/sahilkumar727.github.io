@@ -334,3 +334,35 @@ img, svg, video, canvas { max-width: 100%; }
   .section-pad { padding-left: 1rem; padding-right: 1rem; }
   .timeline-dot { left: -1.9rem; }
 }
+
+
+/* Keep the complete portrait visible across desktop, tablet and mobile. */
+.portrait-image {
+  width: auto !important;
+  max-width: 100% !important;
+  height: min(78vh, 820px) !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+}
+
+@media (max-width: 1023px) {
+  .portrait-image {
+    height: auto !important;
+    width: auto !important;
+    max-width: min(100%, 560px) !important;
+    max-height: min(72vh, 620px) !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .portrait-image {
+    height: auto !important;
+    width: auto !important;
+    max-width: min(94vw, 480px) !important;
+    max-height: min(68vh, 500px) !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+  }
+}
