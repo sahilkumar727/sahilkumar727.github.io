@@ -294,3 +294,43 @@
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Responsive safety: keep the portfolio within phone, tablet and desktop viewports. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+*, *::before, *::after { box-sizing: border-box; }
+main, section, header, nav, article, aside, div { min-width: 0; }
+img, svg, video, canvas { max-width: 100%; }
+
+@media (max-width: 1023px) {
+  .portrait-image {
+    width: auto !important;
+    max-width: 100% !important;
+    height: clamp(390px, 88vw, 650px) !important;
+    object-fit: contain;
+  }
+  .expertise-card { transform: none !important; }
+}
+
+@media (max-width: 639px) {
+  .hero { min-height: 0 !important; }
+  .hero h1 {
+    font-size: clamp(2.45rem, 11.5vw, 4.1rem) !important;
+    line-height: .94;
+    overflow-wrap: anywhere;
+  }
+  .portrait-image {
+    height: clamp(360px, 112vw, 470px) !important;
+    max-width: 94vw !important;
+  }
+  .portrait-orbit { width: min(88vw, 390px); height: min(88vw, 390px); }
+  .portrait-halo { width: min(74vw, 320px); height: min(74vw, 320px); }
+  .voice-pill { left: 0 !important; max-width: calc(100% - 1rem); }
+  .intro-card { width: min(92vw, 390px) !important; }
+  .section-pad { padding-left: 1rem; padding-right: 1rem; }
+  .timeline-dot { left: -1.9rem; }
+}
