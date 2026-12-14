@@ -259,7 +259,7 @@ function Portfolio() {
         <div className="hero-grid absolute inset-0 opacity-30" aria-hidden="true" />
         <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : ""}`}>
           <div className="mx-auto grid h-20 max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[auto_1fr_auto] lg:px-12">
-            <button className="flex items-center gap-3" onClick={() => goTo("Home")} aria-label="Go to home"><img src="/favicon.svg" alt="SK crowned logo" className="h-11 w-11 rounded-lg object-contain" /><span className="font-display text-xl font-black tracking-normal">Sahil<span className="text-hero-ink">.</span></span></button>
+            <button className="flex items-center gap-3" onClick={() => goTo("Home")} aria-label="Go to home"><img src="/sk-logo.svg" alt="SK crowned logo" className="h-11 w-11 rounded-lg object-contain" /><span className="font-display text-xl font-black tracking-normal">Sahil<span className="text-hero-ink">.</span></span></button>
             <nav className="hidden items-center justify-center gap-7 lg:flex" aria-label="Primary navigation">
               {navItems.map((item) => (
                 <button key={item} onClick={() => goTo(item)} className="nav-link text-xs font-semibold uppercase tracking-[0.16em]">{item}</button>
@@ -510,7 +510,7 @@ function Portfolio() {
 
       <footer className="bg-ink px-5 py-10 text-ink-foreground sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-[1360px] gap-8 border-t border-ink-foreground/20 pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div><div className="flex items-center gap-3"><img src="/favicon.svg" alt="SK crowned logo" className="h-14 w-14 rounded-lg object-contain" /><p className="font-display text-4xl font-black">Sahil<span className="text-primary-bright">.</span></p></div><p className="mt-2 text-sm text-ink-foreground/55">Data Scientist × Software Engineer</p></div>
+          <div><div className="flex items-center gap-3"><img src="/sk-logo.svg" alt="SK crowned logo" className="h-14 w-14 rounded-lg object-contain" /><p className="font-display text-4xl font-black">Sahil<span className="text-primary-bright">.</span></p></div><p className="mt-2 text-sm text-ink-foreground/55">Data Scientist × Software Engineer</p></div>
           <div className="flex flex-wrap gap-5 text-sm text-ink-foreground/70">
             <a href="https://github.com/sahilkumar727" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary-foreground">GitHub</a>
             <a href="https://www.linkedin.com/in/sahilkumar121" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary-foreground">LinkedIn</a>
