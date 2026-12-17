@@ -98,11 +98,10 @@ const certificates: Array<{
     number: "04",
     title: "GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata (via Forage)",
-    year: "June 2026",
-    description: "Exploratory data analysis and risk profiling, predicting delinquency with AI, data storytelling for a collections strategy, and implementing an AI-driven collections strategy.",
+    year: "25 June 2026",
+    description: "Completed a job simulation covering exploratory data analysis, risk profiling, AI-based delinquency prediction, data storytelling, and an AI-driven collections strategy.",
     skills: ["Generative AI", "Risk Profiling", "Data Storytelling"],
     image: tataCertificate.url,
-    code: "6a3bc704281f57aab1cf59be",
   },
   {
     number: "05",
